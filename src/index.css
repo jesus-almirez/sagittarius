@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-label: "Space Grotesk", sans-serif;
+
+  --color-surface: #070e1b;
+  --color-on-surface: #e2e8fb;
+  --color-surface-container: #11192a;
+  --color-surface-container-low: #0c1322;
+  --color-surface-container-high: #172031;
+  --color-surface-container-highest: #1c2639;
+  --color-surface-container-lowest: #000000;
+  --color-surface-bright: #222c41;
+  --color-surface-dim: #070e1b;
+  --color-surface-variant: #1c2639;
+  --color-on-surface-variant: #a5abbd;
+
+  --color-primary: #b6a0ff;
+  --color-on-primary: #340090;
+  --color-primary-container: #a98fff;
+  --color-on-primary-container: #280072;
+  --color-primary-fixed: #a98fff;
+  --color-primary-fixed-dim: #9c7eff;
+  --color-primary-dim: #7e51ff;
+
+  --color-secondary: #00e3fd;
+  --color-on-secondary: #004d57;
+  --color-secondary-container: #006875;
+  --color-on-secondary-container: #e8fbff;
+  --color-secondary-fixed: #26e6ff;
+  --color-secondary-fixed-dim: #00d7f0;
+  --color-secondary-dim: #00d4ec;
+
+  --color-tertiary: #ff6c95;
+  --color-on-tertiary: #48001c;
+  --color-tertiary-container: #fd3e80;
+  --color-on-tertiary-container: #100003;
+  --color-tertiary-fixed: #ff8fa9;
+  --color-tertiary-fixed-dim: #ff769b;
+  --color-tertiary-dim: #ff6c95;
+
+  --color-error: #ff6e84;
+  --color-on-error: #490013;
+  --color-error-container: #a70138;
+  --color-on-error-container: #ffb2b9;
+  --color-error-dim: #d73357;
+
+  --color-outline: #6f7586;
+  --color-outline-variant: #414857;
+
+  --color-inverse-surface: #f9f9ff;
+  --color-inverse-on-surface: #4e5565;
+  --color-inverse-primary: #6834eb;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body;
+  }
+}
+
+@layer utilities {
+  .nebula-gradient {
+    background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+  }
+  .nebula-text-gradient {
+    background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .glass-panel {
+    background: rgba(34, 44, 65, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(65, 72, 87, 0.15);
+  }
+  .glow-hover:hover {
+    box-shadow: 0 0 20px rgba(126, 81, 255, 0.15);
+  }
+  .glow-primary {
+    box-shadow: 0 0 40px rgba(126, 81, 255, 0.08);
+  }
+  .holographic-border {
+    border: 1px solid transparent;
+    background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+                linear-gradient(45deg, var(--color-primary), var(--color-secondary), var(--color-tertiary)) border-box;
+  }
+  .starfield-bg {
+    background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.1) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+  .thin-grid {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(65, 72, 87, 0.1) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(65, 72, 87, 0.1) 1px, transparent 1px);
+  }
+  .hologram-scanline {
+    background: linear-gradient(to bottom, transparent 50%, rgba(0, 227, 253, 0.03) 50%);
+    background-size: 100% 4px;
+  }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(10px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(10px) rotate(-360deg); }
+}
+
+.animate-orbit {
+  animation: orbit 20s linear infinite;
+}
